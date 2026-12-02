@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АвтоМастер Самара — Автомастерская и автосервис в Самаре</title>
+  <style>
+    :root {
+      --primary: #1b4965;
+      --primary-dark: #123347;
+      --accent: #2e6f64;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #dbe3ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .brand { font-size: 1.2rem; font-weight: 700; color: #fff; letter-spacing: 0.2px; }
+    .brand span { color: #8ecae6; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .nav-links a { color: #e2e8f0; font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: #fff; text-decoration: underline; }
+    .nav-phone {
+      background: #fff;
+      color: var(--primary) !important;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #276385 100%);
+      color: #fff;
+      padding: 56px 0;
+    }
+    .hero h1 { font-size: 2.2rem; line-height: 1.25; margin-bottom: 14px; }
+    .hero p { font-size: 1.1rem; color: #e2e8f0; max-width: 720px; margin-bottom: 24px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: 0.15s ease;
+    }
+    .btn-white { background: #fff; color: var(--primary); }
+    .btn-white:hover { background: #f1f5f9; }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    section { padding: 48px 0; }
+    h2 { font-size: 1.7rem; color: var(--primary-dark); margin-bottom: 10px; }
+    .section-sub { color: var(--muted); margin-bottom: 28px; }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .card h3 { font-size: 1.12rem; color: var(--primary); margin-bottom: 8px; }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .srv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .srv-cat {
+      background: #e6f0f7;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .srv-price { font-weight: 700; color: var(--accent); font-size: 1.05rem; }
+    .service-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text); }
+    .service-card p { font-size: 0.94rem; color: var(--muted); margin-bottom: 14px; }
+    .srv-meta {
+      font-size: 0.86rem;
+      color: #334155;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-bottom: 12px;
+    }
+    .srv-btn {
+      display: block;
+      text-align: center;
+      background: #f1f5f9;
+      color: var(--primary);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .srv-btn:hover { background: var(--primary); color: #fff; }
+
+    /* Two-column Schedule & Location */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+    .schedule-table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; }
+    .schedule-table td { padding: 10px 6px; border-bottom: 1px solid var(--border); }
+    .schedule-table td:last-child { text-align: right; font-weight: 600; }
+    .status-pill {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      background: #e6f4ea;
+      color: #137333;
+    }
+    .status-closed { background: #fce8e6; color: #c5221f; }
+    .map-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+
+    /* Contacts section */
+    #contacts { scroll-margin-top: 72px; }
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+    .contact-item strong { display: block; font-size: 0.88rem; color: var(--muted); }
+    .contact-item a, .contact-item span { font-size: 1.08rem; font-weight: 600; color: var(--text); }
+    .contact-item a:hover { color: var(--primary); text-decoration: underline; }
+
+    form { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    .form-msg {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      background: #e6f4ea;
+      color: #137333;
+      font-weight: 500;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#" class="brand">Авто<span>Мастер</span> Самара</a>
+    <nav class="nav-links">
+      <a href="#about">О мастерской</a>
+      <a href="#services">10 услуг и цены</a>
+      <a href="#schedule">Время работы</a>
+      <a href="#location">Как добраться</a>
+      <a href="#contacts">Контакты</a>
+      <a href="tel:+78462154890" class="nav-phone">+7 (846) 215-48-90</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <h1>Автомастерская «АвтоМастер Самара»</h1>
+    <p>Комплексное техническое обслуживание, компьютерная диагностика и ремонт легковых автомобилей отечественного и зарубежного производства в Самаре.</p>
+    <div class="badges">
+      <span class="badge">Работаем с 2016 года</span>
+      <span class="badge">6 ремонтных постов</span>
+      <span class="badge">3D развал-схождение</span>
+      <span class="badge">Гарантия до 12 месяцев</span>
+    </div>
+    <div class="hero-actions">
+      <a href="tel:+78462154890" class="btn btn-white">Позвонить: +7 (846) 215-48-90</a>
+      <a href="#contacts" class="btn btn-outline">Контакты и онлайн-запись</a>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="container">
+    <h2>О нашей автомастерской</h2>
+    <p class="section-sub">Честная диагностика, прозрачный расчёт стоимости до начала работ и собственный склад расходников.</p>
+    <div class="about-grid">
+      <div class="card">
+        <h3>Современное оснащение</h3>
+        <p>6 постов обслуживания с подъёмниками, оптический 3D-стенд развал-схождения и дилерские диагностические сканеры.</p>
+      </div>
+      <div class="card">
+        <h3>Запчасти в наличии</h3>
+        <p>Собственный склад популярных моторных масел, фильтров, тормозных колодок и деталей подвески.</p>
+      </div>
+      <div class="card">
+        <h3>Официальная гарантия</h3>
+        <p>Предоставляем заказ-наряд и гарантию на выполненные слесарные и диагностические работы от 6 до 12 месяцев.</p>
+      </div>
+      <div class="card">
+        <h3>Комфорт для клиента</h3>
+        <p>Уютная зона ожидания с бесплатным Wi-Fi, кофе и возможностью наблюдать за ходом обслуживания автомобиля.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="background:#ffffff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <h2>Услуги и цены (10 основных направлений)</h2>
+    <p class="section-sub">Точная стоимость зависит от марки и модели автомобиля. Нажмите «Записаться», чтобы оставить заявку.</p>
+    <div class="services-grid" id="services-container"></div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="container">
+    <div class="two-col">
+      <div class="card">
+        <h2>Время работы</h2>
+        <p class="section-sub" style="margin-bottom:8px;">Часовой пояс: Самара (UTC+4)</p>
+        <table class="schedule-table">
+          <tr><td>Понедельник – Пятница</td><td>08:00 – 20:00 (без перерыва)</td></tr>
+          <tr><td>Суббота</td><td>09:00 – 18:00</td></tr>
+          <tr><td>Воскресенье</td><td>Выходной</td></tr>
+        </table>
+        <div id="live-status" class="status-pill">Проверяем статус работы...</div>
+      </div>
+
+      <div class="card" id="location">
+        <h2>Как добраться</h2>
+        <p style="margin-top:10px;"><strong>Адрес:</strong> г. Самара, ул. Ново-Вокзальная, д. 116А</p>
+        <p style="margin-top:6px; color:var(--muted);"><strong>Ориентир:</strong> въезд со стороны ул. Ново-Вокзальной, рядом с автостоянкой (пересечение с Московским шоссе).</p>
+        <p style="margin-top:6px; font-size:0.9rem; color:var(--muted);">Координаты для навигатора: 53.2356, 50.2145</p>
+
+        <svg viewBox="0 0 500 180" style="width:100%; border-radius:10px; border:1px solid var(--border); margin-top:14px; background:#edf2f7;">
+          <rect x="0" y="95" width="500" height="22" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="210" y="0" width="26" height="180" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="255" y="20" width="160" height="62" rx="8" fill="#d1e7dd" stroke="#198754" stroke-width="2"/>
+          <circle cx="280" cy="51" r="10" fill="#dc2626"/>
+          <circle cx="280" cy="51" r="4" fill="#ffffff"/>
+          <text x="300" y="48" font-size="13" font-weight="bold" fill="#14532d">АвтоМастер</text>
+          <text x="300" y="65" font-size="11" fill="#1e293b">Ново-Вокзальная, 116А</text>
+          <text x="20" y="110" font-size="12" fill="#334155">Московское шоссе</text>
+        </svg>
+
+        <div class="map-links">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://yandex.ru/maps/?pt=50.2145,53.2356&z=16&l=map">Открыть в Яндекс.Картах</a>
+          <a class="btn btn-white" style="border:1px solid var(--primary);" target="_blank" rel="noopener" href="https://2gis.ru/samara/geo/50.2145,53.2356">Открыть в 2ГИС</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" style="background:#ffffff; border-top:1px solid var(--border);">
+  <div class="container">
+    <h2>Контакты и связь с мастерской</h2>
+    <p class="section-sub">Позвоните нам напрямую, напишите в мессенджер или оставьте заявку на обратный звонок.</p>
+    <div class="two-col">
+      <div class="card">
+        <h3>Наши контакты</h3>
+        <ul class="contact-list">
+          <li class="contact-item">
+            <strong>Телефон для записи (нажмите для звонка):</strong>
+            <a href="tel:+78462154890">+7 (846) 215-48-90</a>
+          </li>
+          <li class="contact-item">
+            <strong>Электронная почта:</strong>
+            <a href="mailto:info@avtomaster-samara.ru">info@avtomaster-samara.ru</a>
+          </li>
+          <li class="contact-item">
+            <strong>Адрес автосервиса:</strong>
+            <span>г. Самара, ул. Ново-Вокзальная, д. 116А</span>
+          </li>
+          <li class="contact-item">
+            <strong>Режим приёма заявок:</strong>
+            <span>Пн–Пт 08:00–20:00, Сб 09:00–18:00</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Записаться на обслуживание</h3>
+        <form id="booking-form">
+          <input type="text" id="client-name" placeholder="Ваше имя" required>
+          <input type="tel" id="client-phone" placeholder="Телефон: +7 (___) ___-__-__" required>
+          <select id="service-select"></select>
+          <textarea id="client-comment" rows="2" placeholder="Марка и модель авто, удобное время (необязательно)"></textarea>
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          <div id="form-result" class="form-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2016–2026 Автомастерская «АвтоМастер Самара» • г. Самара, ул. Ново-Вокзальная, д. 116А • Тел.: +7 (846) 215-48-90
+  </div>
+</footer>
+
+<script>
+  const SERVICES = [
+    { id: 1, title: "1. Компьютерная диагностика автомобиля", cat: "Диагностика", price: "от 1 500 руб.", time: "30–45 мин", warranty: "1 месяц", desc: "Считывание и расшифровка кодов ошибок ЭБУ (ДВС, АКПП, ABS, SRS), проверка датчиков и выдача диагностической карты." },
+    { id: 2, title: "2. Замена моторного масла и фильтров", cat: "Плановое ТО", price: "от 1 200 руб.", time: "40–60 мин", warranty: "6 мес. / 10 000 км", desc: "Замена моторного масла, масляного, воздушного и салонного фильтров, сброс сервисного интервала и проверка жидкостей." },
+    { id: 3, title: "3. Ремонт ходовой части и подвески", cat: "Ходовая часть", price: "от 2 500 руб.", time: "1,5–4 ч", warranty: "6 мес. / 15 000 км", desc: "Диагностика на подъёмнике, замена рычагов, шаровых опор, стоек стабилизатора, амортизаторов и сайлентблоков." },
+    { id: 4, title: "4. Замена тормозных колодок и дисков", cat: "Тормозная система", price: "от 1 800 руб.", time: "1–2 ч", warranty: "6 мес. / 10 000 км", desc: "Замена передних и задних тормозных колодок и дисков, очистка направляющих суппортов и прокачка системы." },
+    { id: 5, title: "5. Шиномонтаж и балансировка колёс", cat: "Колёса и шины", price: "от 2 000 руб.", time: "40–60 мин", warranty: "3 месяца", desc: "Сезонная смена шин R13–R21, компьютерная балансировка на стенде, проверка давления и ремонт проколов." },
+    { id: 6, title: "6. Развал-схождение 3D", cat: "Ходовая часть", price: "от 2 200 руб.", time: "45–60 мин", warranty: "3 мес. / 5 000 км", desc: "Регулировка углов установки колёс передней и задней осей на современном 3D-стенде с распечаткой протокола." },
+    { id: 7, title: "7. Заправка и обслуживание кондиционера", cat: "Климат-система", price: "от 2 500 руб.", time: "45–60 мин", warranty: "6 месяцев", desc: "Проверка герметичности, вакуумирование, добавление компрессорного масла и заправка фреоном R134a." },
+    { id: 8, title: "8. Ремонт и диагностика автоэлектрики", cat: "Электрика", price: "от 1 900 руб.", time: "1–3 ч", warranty: "6 месяцев", desc: "Поиск обрывов и коротких замыканий, проверка АКБ и цепи зарядки, ремонт генераторов, стартеров и оптики." },
+    { id: 9, title: "9. Замена ремня или цепи ГРМ", cat: "Двигатель", price: "от 6 500 руб.", time: "3–6 ч", warranty: "12 мес. / 20 000 км", desc: "Плановая замена комплекта ГРМ (ремень/цепь, ролики, натяжитель, при необходимости помпа) с выставкой фаз." },
+    { id: 10, title: "10. Ремонт и обслуживание двигателя (ДВС)", cat: "Двигатель", price: "от 15 000 руб.", time: "от 1 дня", warranty: "12 мес. / 25 000 км", desc: "Замер компрессии, эндоскопия цилиндров, замена прокладки ГБЦ, текущий и капитальный ремонт ДВС." }
+  ];
+
+  const container = document.getElementById("services-container");
+  const select = document.getElementById("service-select");
+
+  SERVICES.forEach(s => {
+    const card = document.createElement("div");
+    card.className = "service-card";
+    card.innerHTML = `
+      <div>
+        <div class="srv-top">
+          <span class="srv-cat">${s.cat}</span>
+          <span class="srv-price">${s.price}</span>
+        </div>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+      </div>
+      <div>
+        <div class="srv-meta">Время: <strong>${s.time}</strong> • Гарантия: <strong>${s.warranty}</strong></div>
+        <a href="#contacts" class="srv-btn" data-id="${s.id}">Записаться на услугу</a>
+      </div>
+    `;
+    container.appendChild(card);
+
+    const opt = document.createElement("option");
+    opt.value = s.title;
+    opt.textContent = `${s.title} (${s.price})`;
+    select.appendChild(opt);
+  });
+
+  container.addEventListener("click", (e) => {
+    if (e.target.matches(".srv-btn")) {
+      const id = Number(e.target.dataset.id);
+      const srv = SERVICES.find(x => x.id === id);
+      if (srv) select.value = `${srv.title} (${srv.price})`;
+    }
+  });
+
+  // Live Samara (UTC+4) status
+  function updateSamaraStatus() {
+    const nowUtc = Date.now();
+    const samara = new Date(nowUtc + 4 * 3600 * 1000);
+    const day = samara.getUTCDay(); // 0=Sun, 1..5=Mon..Fri, 6=Sat
+    const mins = samara.getUTCHours() * 60 + samara.getUTCMinutes();
+    const el = document.getElementById("live-status");
+    let open = false;
+    if (day >= 1 && day <= 5 && mins >= 8 * 60 && mins < 20 * 60) open = true;
+    if (day === 6 && mins >= 9 * 60 && mins < 18 * 60) open = true;
+    const hh = String(samara.getUTCHours()).padStart(2, "0");
+    const mm = String(samara.getUTCMinutes()).padStart(2, "0");
+    if (open) {
+      el.className = "status-pill";
+      el.textContent = `Сейчас в Самаре ${hh}:${mm} — мастерская ОТКРЫТА`;
+    } else {
+      el.className = "status-pill status-closed";
+      el.textContent = `Сейчас в Самаре ${hh}:${mm} — мастерская ЗАКРЫТА`;
+    }
+  }
+  updateSamaraStatus();
+
+  document.getElementById("booking-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("client-name").value.trim();
+    const phone = document.getElementById("client-phone").value.trim();
+    const srv = document.getElementById("service-select").value;
+    const res = document.getElementById("form-result");
+    res.style.display = "block";
+    res.textContent = `Спасибо, ${name}! Заявка на «${srv}» принята. Мастер перезвонит на ${phone} в течение 10 минут.`;
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
